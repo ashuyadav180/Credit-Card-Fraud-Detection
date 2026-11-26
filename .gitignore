@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data files exceeding GitHub 100MB limit
+*.csv
+!reports/*.csv
+creditcard.csv
+data/
+data/raw/
+data/cleaned/
+
+# Environment & Virtualenv
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE & OS files
+.DS_Store
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Logs & temporary caches
+logs/
+*.log
+scratch/
+
+# Large output files
+reports/predictions_output.csv

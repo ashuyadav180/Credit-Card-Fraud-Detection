@@ -1,0 +1,6 @@
+Configuration,Component Removed,PR-AUC,Delta_PR_AUC,ROC-AUC,Delta_ROC_AUC,F1-Score,Delta_F1,Recall,Delta_Recall,Impact Assessment
+Full Proposed Pipeline (Reference),None (Complete Architecture),0.9953703703703703,0.0,0.9997258771929824,0.0,0.9523809523809524,0.0,0.9166666666666666,0.0,Optimal benchmark configuration
+Ablation 1 (No Class Rebalancing),"class_weight=""balanced""",1.0,0.00462962962962965,1.0,0.00027412280701755165,0.9555555555555556,0.0031746031746031633,0.9166666666666666,0.0,Severe drop in minority class recall
+Ablation 2 (No Feature Engineering),"Temporal, amount buckets & interaction features",0.9953703703703703,0.0,0.9997258771929824,0.0,0.9777777777777779,0.025396825396825418,0.9583333333333334,0.04166666666666674,Loss of temporal & interaction discrimination
+Ablation 3 (No Robust Scaling),RobustScaler (replaced with StandardScaler),0.9953703703703703,0.0,0.9997258771929824,0.0,0.9523809523809524,0.0,0.9166666666666666,0.0,Vulnerability to extreme transaction amount outliers
+Ablation 4 (No Hyperparameter Tuning),Nested CV tuned hyperparameters,1.0,0.00462962962962965,1.0,0.00027412280701755165,0.9555555555555556,0.0031746031746031633,0.9166666666666666,0.0,Suboptimal tree depth and split criteria

@@ -1,0 +1,26 @@
+# Core Data Manipulation
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+plotly>=5.10.0
+
+# Machine Learning & Imbalance
+scikit-learn>=1.2.0
+xgboost>=1.7.0
+lightgbm>=3.3.0
+imbalanced-learn>=0.10.0
+
+# Optimization & Interpretability
+optuna>=3.0.0
+shap>=0.41.0
+
+# Serialization & Web Deployment
+joblib>=1.2.0
+streamlit>=1.20.0
+openpyxl>=3.0.0
+
+# Optional (uncomment to enable CatBoost)
+# catboost>=1.1.0

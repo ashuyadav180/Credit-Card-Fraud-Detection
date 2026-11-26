@@ -1,0 +1,8 @@
+Metric,Score
+PR-AUC (Unbiased Nested CV),1.0000 ± 0.0000
+ROC-AUC (Unbiased Nested CV),1.0000 ± 0.0000
+F1-Score (Unbiased Nested CV),0.9556 ± 0.0314
+Recall (Unbiased Nested CV),0.9167 ± 0.0589
+Outer CV Folds,3
+Inner CV Folds,2
+Selected Estimator,RandomForestClassifier

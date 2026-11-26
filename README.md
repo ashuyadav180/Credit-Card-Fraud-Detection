@@ -458,7 +458,7 @@ python -m pytest tests/ -v
 ### Step 5: Launch Web Application
 ```bash
 # Launch interactive Streamlit demo app with 8-Stage Pipeline Navigator
-streamlit run app/streamlit_app.py
+python -m streamlit run app/streamlit_app.py
 ```
 
 ### Expected Eight-Stage Execution Output:

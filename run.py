@@ -50,7 +50,8 @@ def main():
         print("  STEP 3/3: Launching Interactive Streamlit Web Application")
         print("=" * 70)
         print("App is opening at: http://localhost:8501 (Press Ctrl+C to stop)")
-        subprocess.run("streamlit run app/streamlit_app.py", shell=True)
+        cmd = f'"{sys.executable}" -m streamlit run app/streamlit_app.py --server.port=8501'
+        subprocess.run(cmd, shell=True)
 
 
 if __name__ == "__main__":

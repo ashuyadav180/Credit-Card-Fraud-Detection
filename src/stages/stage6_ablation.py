@@ -93,32 +93,32 @@ def run_stage6_ablation(X_train: pd.DataFrame, y_train: pd.Series, best_params: 
     logger.info("  1. Evaluating Full Proposed Pipeline (Benchmark)...")
     pr_base, roc_base, f1_base, rec_base = evaluate_cv(
         X_full_rob,
-        lambda: RandomForestClassifier(**tuned_params, random_state=RANDOM_STATE, n_jobs=-1)
+        lambda: RandomForestClassifier(**tuned_params, random_state=RANDOM_STATE, n_jobs=1)
     )
 
     logger.info("  2. Evaluating Ablation 1: Without Class Imbalance Treatment...")
     params_no_balance = {k: v for k, v in tuned_params.items() if k != 'class_weight'}
     pr_no_bal, roc_no_bal, f1_no_bal, rec_no_bal = evaluate_cv(
         X_full_rob,
-        lambda: RandomForestClassifier(**params_no_balance, random_state=RANDOM_STATE, n_jobs=-1)
+        lambda: RandomForestClassifier(**params_no_balance, random_state=RANDOM_STATE, n_jobs=1)
     )
 
     logger.info("  3. Evaluating Ablation 2: Without Feature Engineering...")
     pr_no_fe, roc_no_fe, f1_no_fe, rec_no_fe = evaluate_cv(
         X_raw_rob,
-        lambda: RandomForestClassifier(**tuned_params, random_state=RANDOM_STATE, n_jobs=-1)
+        lambda: RandomForestClassifier(**tuned_params, random_state=RANDOM_STATE, n_jobs=1)
     )
 
     logger.info("  4. Evaluating Ablation 3: Without Robust Scaling (StandardScaler)...")
     pr_no_rs, roc_no_rs, f1_no_rs, rec_no_rs = evaluate_cv(
         X_full_std,
-        lambda: RandomForestClassifier(**tuned_params, random_state=RANDOM_STATE, n_jobs=-1)
+        lambda: RandomForestClassifier(**tuned_params, random_state=RANDOM_STATE, n_jobs=1)
     )
 
     logger.info("  5. Evaluating Ablation 4: Without Hyperparameter Tuning (Defaults)...")
     pr_no_tune, roc_no_tune, f1_no_tune, rec_no_tune = evaluate_cv(
         X_full_rob,
-        lambda: RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=-1)
+        lambda: RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1)
     )
 
     # Build Ablation Table

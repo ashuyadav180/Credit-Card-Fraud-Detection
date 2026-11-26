@@ -79,14 +79,14 @@ def run_stage5_tuning(X_train_proc: np.ndarray, y_train: pd.Series, quick_mode: 
         X_out_te, y_out_te = X_train_proc[test_idx], y_arr[test_idx]
 
         inner_cv = StratifiedKFold(n_splits=inner_folds, shuffle=True, random_state=RANDOM_STATE)
-        base_rf = RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=-1)
+        base_rf = RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1)
 
         grid_search = GridSearchCV(
             estimator=base_rf,
             param_grid=param_grid,
             cv=inner_cv,
             scoring='average_precision',
-            n_jobs=-1
+            n_jobs=1
         )
         grid_search.fit(X_out_tr, y_out_tr)
 
@@ -136,11 +136,11 @@ def run_stage5_tuning(X_train_proc: np.ndarray, y_train: pd.Series, quick_mode: 
     # Final Hyperparameter Selection across entire X_train
     logger.info("  Running final parameter search on full training data...")
     final_search = GridSearchCV(
-        estimator=RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=-1),
+        estimator=RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1),
         param_grid=param_grid,
         cv=inner_folds,
         scoring='average_precision',
-        n_jobs=-1
+        n_jobs=1
     )
     final_search.fit(X_train_proc, y_arr)
     best_params = final_search.best_params_

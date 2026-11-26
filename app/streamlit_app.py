@@ -634,48 +634,54 @@ Pipeline(steps=[
             st.markdown("##### ⚡ Quick Demonstration Presets:")
             preset_c1, preset_c2, preset_c3 = st.columns(3)
 
-            if 'amt_val' not in st.session_state: st.session_state.amt_val = 150.0
-            if 'time_val' not in st.session_state: st.session_state.time_val = 50000.0
-            if 'seed_val' not in st.session_state: st.session_state.seed_val = 42
+            # Ensure session state keys exist for widget two-way binding
+            if "tx_amt_input" not in st.session_state:
+                st.session_state["tx_amt_input"] = 150.0
+            if "tx_time_input" not in st.session_state:
+                st.session_state["tx_time_input"] = 50000.0
+            if "tx_seed_input" not in st.session_state:
+                st.session_state["tx_seed_input"] = 42
 
             if preset_c1.button("🟢 Preset 1: Grocery Purchase ($24.50)", use_container_width=True):
-                st.session_state.amt_val = 24.50
-                st.session_state.time_val = 54000.0  # 3:00 PM
-                st.session_state.seed_val = 100
+                st.session_state["tx_amt_input"] = 24.50
+                st.session_state["tx_time_input"] = 54000.0  # 3:00 PM
+                st.session_state["tx_seed_input"] = 100
+                st.toast("Loaded Preset 1: Legitimate Grocery Purchase", icon="🟢")
                 st.rerun()
 
             if preset_c2.button("🔴 Preset 2: 3:00 AM Attack ($1,840.00)", use_container_width=True):
-                st.session_state.amt_val = 1840.00
-                st.session_state.time_val = 11000.0  # 3:03 AM
-                st.session_state.seed_val = 777
+                st.session_state["tx_amt_input"] = 1840.00
+                st.session_state["tx_time_input"] = 11000.0  # 3:03 AM
+                st.session_state["tx_seed_input"] = 777
+                st.toast("Loaded Preset 2: High-Risk 3:00 AM Attack", icon="🔴")
                 st.rerun()
 
             if preset_c3.button("🟡 Preset 3: Velocity Spike ($340.00)", use_container_width=True):
-                st.session_state.amt_val = 340.00
-                st.session_state.time_val = 82000.0  # 10:45 PM
-                st.session_state.seed_val = 404
+                st.session_state["tx_amt_input"] = 340.00
+                st.session_state["tx_time_input"] = 82000.0  # 10:45 PM
+                st.session_state["tx_seed_input"] = 404
+                st.toast("Loaded Preset 3: Nocturnal Velocity Spike", icon="🟡")
                 st.rerun()
 
             col_in1, col_in2, col_in3 = st.columns(3)
             with col_in1:
                 amount = st.number_input("Transaction Amount ($)", min_value=0.0, max_value=50000.0,
-                                         value=float(st.session_state.amt_val), step=10.0, key="tx_amt_input")
-                st.session_state.amt_val = amount
+                                         step=10.0, key="tx_amt_input")
             with col_in2:
                 time_sec = st.number_input("Transaction Time (Seconds, 0-172800)", min_value=0.0, max_value=172800.0,
-                                           value=float(st.session_state.time_val), step=500.0, key="tx_time_input")
-                st.session_state.time_val = time_sec
+                                           step=500.0, key="tx_time_input")
                 hour_calc = (time_sec / 3600) % 24
                 is_nocturnal = (hour_calc >= 22 or hour_calc <= 5)
                 st.caption(f"Estimated Time of Day: **{int(hour_calc):02d}:{int((hour_calc%1)*60):02d}** ({'🌙 Nocturnal Window' if is_nocturnal else '☀️ Regular Daytime'})")
             with col_in3:
                 feature_seed = st.number_input("PCA Simulation Seed", min_value=0, max_value=99999,
-                                               value=int(st.session_state.seed_val), key="tx_seed_input")
-                st.session_state.seed_val = feature_seed
+                                               key="tx_seed_input")
                 st.caption("Controls simulated latent behavioral vector (V1-V28)")
 
-            # Optional manual recalculation trigger
-            st.button("🚀 Re-Calculate Transaction Risk", type="primary", use_container_width=True)
+            # Action button
+            calc_pressed = st.button("🚀 Re-Calculate Transaction Risk", type="primary", use_container_width=True)
+            if calc_pressed:
+                st.toast("⚡ Risk Analysis Re-Evaluated Live!", icon="🛡️")
 
             # ── UNCONDITIONAL REAL-TIME EVALUATION ──
             np.random.seed(int(feature_seed))
@@ -714,6 +720,9 @@ Pipeline(steps=[
 
                 input_df = pd.DataFrame([feature_dict])[feature_names]
                 res = predict_fraud(model, input_df)
+
+                st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
+                st.markdown("### 📊 Real-Time Decision & Risk Analysis")
 
                 # Real-Time Decision Banner
                 st.markdown(f"""
@@ -754,6 +763,26 @@ Pipeline(steps=[
                 ))
                 fig_gauge.update_layout(height=260, **PLOTLY_LAYOUT)
                 st.plotly_chart(fig_gauge, use_container_width=True)
+
+                # Diagnostic Feature Attribution Expander
+                with st.expander("🔍 Inspect Transaction Feature Vectors & Latent Anomaly Signals"):
+                    diag_c1, diag_c2 = st.columns(2)
+                    with diag_c1:
+                        st.markdown(f"""
+                        **Primary Transaction Parameters:**
+                        * **Amount:** `${amount:,.2f}` (Tier {'4 (High-Value >$500)' if amount > 500 else '1-3'})
+                        * **Time of Day:** `{int(hour_calc):02d}:{int((hour_calc%1)*60):02d}` ({'🌙 Nocturnal High-Risk Window' if is_nocturnal else '☀️ Normal Daytime Hours'})
+                        * **Log-Transformed Amount:** `{np.log1p(amount):.3f}`
+                        * **Night Indicator:** `{1 if is_nocturnal else 0}`
+                        """)
+                    with diag_c2:
+                        st.markdown(f"""
+                        **Top Discriminatory Latent Dimensions:**
+                        * **V14 (Target Correlation -0.30):** `{v_features[13]:.2f}` ({'⚠️ Severe Anomaly' if v_features[13] < -2.0 else 'Normal Range'})
+                        * **V17 (Target Correlation -0.33):** `{v_features[16]:.2f}` ({'⚠️ Severe Anomaly' if v_features[16] < -2.0 else 'Normal Range'})
+                        * **V12 (Target Correlation -0.26):** `{v_features[11]:.2f}` ({'⚠️ Severe Anomaly' if v_features[11] < -2.0 else 'Normal Range'})
+                        * **V4 (Target Correlation +0.13):** `{v_features[3]:.2f}` ({'⚠️ Severe Anomaly' if v_features[3] > 2.0 else 'Normal Range'})
+                        """)
 
         # ── TAB 2: BATCH CSV SCANNER ──
         with tab_batch:

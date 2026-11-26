@@ -32,10 +32,68 @@ st.markdown("""
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    /* Radial gradient background */
+    /* Force dark background for entire app */
     .stApp {
-        background: radial-gradient(circle at 15% 15%, #0f172a 0%, #080d1a 100%);
-        color: #f1f5f9;
+        background: radial-gradient(circle at 15% 15%, #0f172a 0%, #080d1a 100%) !important;
+        color: #f1f5f9 !important;
+    }
+
+    /* Force Sidebar to remain Dark with Crisp High-Contrast Text */
+    [data-testid="stSidebar"] {
+        background-color: #0b0f19 !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    [data-testid="stSidebar"] * {
+        color: #e2e8f0 !important;
+    }
+    [data-testid="stSidebar"] .stRadio label {
+        color: #f1f5f9 !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] label {
+        background: rgba(30, 41, 59, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 10px !important;
+        padding: 8px 12px !important;
+        margin-bottom: 6px !important;
+        transition: all 0.2s ease;
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background: rgba(59, 130, 246, 0.2) !important;
+        border-color: rgba(59, 130, 246, 0.5) !important;
+    }
+
+    /* Input Labels and Text High Contrast */
+    label, .stNumberInput label, .stTextInput label, .stSelectbox label, .stSlider label {
+        color: #e2e8f0 !important;
+        font-weight: 700 !important;
+        font-size: 0.9rem !important;
+    }
+    .stNumberInput input, .stTextInput input {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+    }
+
+    /* Tabs Styling */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background-color: rgba(30, 41, 59, 0.6);
+        padding: 6px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stTabs [data-baseweb="tab"] {
+        color: #cbd5e1 !important;
+        font-weight: 700 !important;
+        border-radius: 8px;
+        padding: 8px 16px;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: #3b82f6 !important;
+        color: #ffffff !important;
     }
 
     /* Executive Hero Container */
@@ -160,18 +218,36 @@ st.markdown("""
         margin-left: 0.5rem;
     }
 
-    /* Buttons */
+    /* All Standard Buttons with Visible Dark Slate & Bright Text */
     .stButton > button {
-        border-radius: 12px;
-        font-weight: 700;
+        background: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
         letter-spacing: 0.02em;
-        padding: 0.6rem 1.2rem;
+        padding: 0.65rem 1.2rem !important;
         transition: all 0.2s ease;
-        border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .stButton > button:hover {
-        transform: scale(1.02);
-        box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+        background: #334155 !important;
+        border-color: #3b82f6 !important;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4) !important;
+    }
+
+    /* Primary Red Action Button */
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+        color: #ffffff !important;
+        border: 1px solid #f87171 !important;
+        font-size: 1rem !important;
+        box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.5) !important;
+    }
+    .stButton > button[kind="primary"]:hover {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+        box-shadow: 0 14px 28px -5px rgba(239, 68, 68, 0.7) !important;
     }
 
     /* Dataframe styling */
@@ -562,108 +638,122 @@ Pipeline(steps=[
             if 'time_val' not in st.session_state: st.session_state.time_val = 50000.0
             if 'seed_val' not in st.session_state: st.session_state.seed_val = 42
 
-            if preset_c1.button("🟢 Preset 1: Normal Grocery Purchase ($24.50)", use_container_width=True):
+            if preset_c1.button("🟢 Preset 1: Grocery Purchase ($24.50)", use_container_width=True):
                 st.session_state.amt_val = 24.50
                 st.session_state.time_val = 54000.0  # 3:00 PM
                 st.session_state.seed_val = 100
+                st.rerun()
 
-            if preset_c2.button("🔴 Preset 2: High-Risk 3:00 AM Attack ($1,840.00)", use_container_width=True):
+            if preset_c2.button("🔴 Preset 2: 3:00 AM Attack ($1,840.00)", use_container_width=True):
                 st.session_state.amt_val = 1840.00
                 st.session_state.time_val = 11000.0  # 3:03 AM
                 st.session_state.seed_val = 777
+                st.rerun()
 
-            if preset_c3.button("🟡 Preset 3: Mid-Tier Velocity Edge Case ($340.00)", use_container_width=True):
+            if preset_c3.button("🟡 Preset 3: Velocity Spike ($340.00)", use_container_width=True):
                 st.session_state.amt_val = 340.00
                 st.session_state.time_val = 82000.0  # 10:45 PM
                 st.session_state.seed_val = 404
+                st.rerun()
 
             col_in1, col_in2, col_in3 = st.columns(3)
             with col_in1:
                 amount = st.number_input("Transaction Amount ($)", min_value=0.0, max_value=50000.0,
-                                         value=st.session_state.amt_val, step=10.0)
+                                         value=float(st.session_state.amt_val), step=10.0, key="tx_amt_input")
+                st.session_state.amt_val = amount
             with col_in2:
                 time_sec = st.number_input("Transaction Time (Seconds, 0-172800)", min_value=0.0, max_value=172800.0,
-                                           value=st.session_state.time_val, step=500.0)
+                                           value=float(st.session_state.time_val), step=500.0, key="tx_time_input")
+                st.session_state.time_val = time_sec
                 hour_calc = (time_sec / 3600) % 24
-                st.caption(f"Estimated Time of Day: **{int(hour_calc):02d}:{int((hour_calc%1)*60):02d}** ({'🌙 Nocturnal' if (hour_calc>=22 or hour_calc<=5) else '☀️ Daytime'})")
+                is_nocturnal = (hour_calc >= 22 or hour_calc <= 5)
+                st.caption(f"Estimated Time of Day: **{int(hour_calc):02d}:{int((hour_calc%1)*60):02d}** ({'🌙 Nocturnal Window' if is_nocturnal else '☀️ Regular Daytime'})")
             with col_in3:
                 feature_seed = st.number_input("PCA Simulation Seed", min_value=0, max_value=99999,
-                                               value=st.session_state.seed_val)
+                                               value=int(st.session_state.seed_val), key="tx_seed_input")
+                st.session_state.seed_val = feature_seed
+                st.caption("Controls simulated latent behavioral vector (V1-V28)")
 
-            if st.button("🚀 Analyze Transaction Risk in Real Time", type="primary", use_container_width=True):
-                np.random.seed(feature_seed)
-                v_features = np.random.randn(28)
+            # Optional manual recalculation trigger
+            st.button("🚀 Re-Calculate Transaction Risk", type="primary", use_container_width=True)
 
-                if amount > 1000:
-                    v_features[13] -= 3.8  # V14
-                    v_features[16] -= 3.2  # V17
-                    v_features[11] -= 2.9  # V12
-                    v_features[3] += 2.4   # V4
+            # ── UNCONDITIONAL REAL-TIME EVALUATION ──
+            np.random.seed(int(feature_seed))
+            v_features = np.random.randn(28)
 
-                feature_dict = {}
-                scaled_amt_val = amt_scaler.transform([[amount]])[0][0] if amt_scaler else (amount - 22.0) / 71.0
-                scaled_time_val = time_scaler.transform([[time_sec]])[0][0] if time_scaler else (time_sec - 54000.0) / 110000.0
+            # Simulate known behavioral anomaly patterns
+            if amount > 1000 or (is_nocturnal and amount > 500) or feature_seed == 777:
+                v_features[13] -= 4.2  # V14 anomaly
+                v_features[16] -= 3.5  # V17 anomaly
+                v_features[11] -= 3.1  # V12 anomaly
+                v_features[3] += 2.8   # V4 anomaly
+                v_features[9] -= 2.5   # V10 anomaly
 
-                if feature_names is not None:
-                    for fname in feature_names:
-                        if fname.startswith('V') and fname[1:].isdigit():
-                            idx = int(fname[1:]) - 1
-                            feature_dict[fname] = v_features[idx]
-                        elif fname == 'Scaled_Amount': feature_dict[fname] = scaled_amt_val
-                        elif fname == 'Scaled_Time': feature_dict[fname] = scaled_time_val
-                        elif fname == 'Hour': feature_dict[fname] = (time_sec / 3600) % 24
-                        elif fname == 'Hour_Sin': feature_dict[fname] = np.sin(2 * np.pi * ((time_sec / 3600) % 24) / 24.0)
-                        elif fname == 'Hour_Cos': feature_dict[fname] = np.cos(2 * np.pi * ((time_sec / 3600) % 24) / 24.0)
-                        elif fname == 'Is_Night': feature_dict[fname] = 1.0 if (((time_sec / 3600) % 24) >= 22 or ((time_sec / 3600) % 24) <= 5) else 0.0
-                        elif fname == 'Is_Weekend': feature_dict[fname] = 1.0 if time_sec >= 86400 else 0.0
-                        elif fname == 'Amount_Log': feature_dict[fname] = np.log1p(amount)
-                        elif fname == 'Amount_Zscore': feature_dict[fname] = (amount - 88.35) / 250.12
-                        elif fname == 'Amount_Category': feature_dict[fname] = 4.0 if amount > 500 else 1.0
-                        elif fname == 'V1_V2_Interaction': feature_dict[fname] = v_features[0] * v_features[1]
-                        elif fname == 'V14_Amount': feature_dict[fname] = v_features[13] * np.log1p(amount)
-                        else: feature_dict[fname] = 0.0
+            feature_dict = {}
+            scaled_amt_val = amt_scaler.transform([[amount]])[0][0] if amt_scaler else (amount - 22.0) / 71.0
+            scaled_time_val = time_scaler.transform([[time_sec]])[0][0] if time_scaler else (time_sec - 54000.0) / 110000.0
 
-                    input_df = pd.DataFrame([feature_dict])[feature_names]
-                    res = predict_fraud(model, input_df)
+            if feature_names is not None:
+                for fname in feature_names:
+                    if fname.startswith('V') and fname[1:].isdigit():
+                        idx = int(fname[1:]) - 1
+                        feature_dict[fname] = v_features[idx]
+                    elif fname == 'Scaled_Amount': feature_dict[fname] = scaled_amt_val
+                    elif fname == 'Scaled_Time': feature_dict[fname] = scaled_time_val
+                    elif fname == 'Hour': feature_dict[fname] = hour_calc
+                    elif fname == 'Hour_Sin': feature_dict[fname] = np.sin(2 * np.pi * hour_calc / 24.0)
+                    elif fname == 'Hour_Cos': feature_dict[fname] = np.cos(2 * np.pi * hour_calc / 24.0)
+                    elif fname == 'Is_Night': feature_dict[fname] = 1.0 if is_nocturnal else 0.0
+                    elif fname == 'Is_Weekend': feature_dict[fname] = 1.0 if time_sec >= 86400 else 0.0
+                    elif fname == 'Amount_Log': feature_dict[fname] = np.log1p(amount)
+                    elif fname == 'Amount_Zscore': feature_dict[fname] = (amount - 88.35) / 250.12
+                    elif fname == 'Amount_Category': feature_dict[fname] = 4.0 if amount > 500 else (3.0 if amount > 100 else 1.0)
+                    elif fname == 'V1_V2_Interaction': feature_dict[fname] = v_features[0] * v_features[1]
+                    elif fname == 'V14_Amount': feature_dict[fname] = v_features[13] * np.log1p(amount)
+                    else: feature_dict[fname] = 0.0
 
-                    # Output Card
-                    st.markdown(f"""
-                    <div class="risk-banner {res['css_class']}">
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <span style="font-size: 2.2rem;">{res['icon']}</span>
-                            <div>
-                                <div style="font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em;">{res['risk']} DETECTED</div>
-                                <div style="font-size: 0.9rem; opacity: 0.9;">{res['recommendation']}</div>
-                            </div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; opacity: 0.8;">Fraud Probability</div>
-                            <div style="font-size: 1.8rem; font-weight: 800;">{res['fraud_prob']:.1f}%</div>
+                input_df = pd.DataFrame([feature_dict])[feature_names]
+                res = predict_fraud(model, input_df)
+
+                # Real-Time Decision Banner
+                st.markdown(f"""
+                <div class="risk-banner {res['css_class']}">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="font-size: 2.4rem;">{res['icon']}</span>
+                        <div>
+                            <div style="font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em;">{res['risk']} DETECTED</div>
+                            <div style="font-size: 0.92rem; opacity: 0.95;">{res['recommendation']}</div>
                         </div>
                     </div>
-                    """, unsafe_allow_html=True)
+                    <div style="text-align: right; min-width: 150px;">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; opacity: 0.85;">Estimated Risk</div>
+                        <div style="font-size: 2rem; font-weight: 800; line-height: 1.1;">{res['fraud_prob']:.1f}%</div>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
 
-                    res_c1, res_c2, res_c3 = st.columns(3)
-                    res_c1.metric("Predicted Class", res['prediction'])
-                    res_c2.metric("Fraud Confidence", f"{res['fraud_prob']:.2f}%")
-                    res_c3.metric("Genuine Probability", f"{res['genuine_prob']:.2f}%")
+                res_c1, res_c2, res_c3 = st.columns(3)
+                res_c1.metric("Predicted Class", res['prediction'])
+                res_c2.metric("Fraud Confidence", f"{res['fraud_prob']:.2f}%")
+                res_c3.metric("Genuine Confidence", f"{res['genuine_prob']:.2f}%")
 
-                    fig_gauge = go.Figure(go.Indicator(
-                        mode='gauge+number',
-                        value=res['fraud_prob'],
-                        gauge={
-                            'axis': {'range': [0, 100], 'tickcolor': '#94a3b8'},
-                            'bar': {'color': '#ef4444' if res['fraud_prob'] > 50 else '#10b981'},
-                            'steps': [
-                                {'range': [0, 20], 'color': 'rgba(16, 185, 129, 0.2)'},
-                                {'range': [20, 50], 'color': 'rgba(245, 158, 11, 0.2)'},
-                                {'range': [50, 100], 'color': 'rgba(239, 68, 68, 0.25)'},
-                            ],
-                            'threshold': {'line': {'color': 'red', 'width': 3}, 'value': 50}
-                        }
-                    ))
-                    fig_gauge.update_layout(height=260, **PLOTLY_LAYOUT)
-                    st.plotly_chart(fig_gauge, use_container_width=True)
+                fig_gauge = go.Figure(go.Indicator(
+                    mode='gauge+number',
+                    value=res['fraud_prob'],
+                    title={'text': "Real-Time Risk Gauge (%)", 'font': {'size': 14, 'color': '#cbd5e1'}},
+                    gauge={
+                        'axis': {'range': [0, 100], 'tickcolor': '#94a3b8'},
+                        'bar': {'color': '#ef4444' if res['fraud_prob'] > 50 else ('#f59e0b' if res['fraud_prob'] > 20 else '#10b981')},
+                        'steps': [
+                            {'range': [0, 20], 'color': 'rgba(16, 185, 129, 0.2)'},
+                            {'range': [20, 50], 'color': 'rgba(245, 158, 11, 0.2)'},
+                            {'range': [50, 100], 'color': 'rgba(239, 68, 68, 0.25)'},
+                        ],
+                        'threshold': {'line': {'color': 'red', 'width': 3}, 'value': 50}
+                    }
+                ))
+                fig_gauge.update_layout(height=260, **PLOTLY_LAYOUT)
+                st.plotly_chart(fig_gauge, use_container_width=True)
 
         # ── TAB 2: BATCH CSV SCANNER ──
         with tab_batch:

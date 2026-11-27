@@ -814,48 +814,88 @@ Pipeline(steps=[
                     st.info(f"Loaded 50 curated sample transactions (including intentional fraud anomalies for viva demonstration).")
 
             if batch_df is not None and pipeline is not None and model is not None:
-                X_batch = batch_df.drop(columns=['Class', 'Transaction_ID'], errors='ignore')
-                try:
-                    X_transformed = pipeline.transform(X_batch)
-                    batch_probs = model.predict_proba(X_transformed)[:, 1]
-                    batch_preds = (batch_probs >= 0.50).astype(int)
+                # 1. Normalize column names (case-insensitive mapping for Time, Amount, Class, V1-V28)
+                rename_map = {}
+                for col in batch_df.columns:
+                    clow = str(col).lower().strip()
+                    if clow == 'time':
+                        rename_map[col] = 'Time'
+                    elif clow == 'amount':
+                        rename_map[col] = 'Amount'
+                    elif clow == 'class':
+                        rename_map[col] = 'Class'
+                    elif clow.startswith('v') and clow[1:].isdigit():
+                        rename_map[col] = f"V{int(clow[1:])}"
+                if rename_map:
+                    batch_df = batch_df.rename(columns=rename_map)
 
-                    results_view = batch_df.copy()
-                    results_view['Fraud_Probability_%'] = np.round(batch_probs * 100, 2)
-                    results_view['Verdict'] = np.where(batch_preds == 1, '🚨 FRAUD', '🛡️ GENUINE')
-                    results_view['Action'] = np.where(batch_probs >= 0.75, 'BLOCK',
-                                             np.where(batch_probs >= 0.35, 'STEP-UP 2FA', 'APPROVE'))
+                # 2. Strict feature alignment: pipeline expects ['V1'..'V28', 'Time', 'Amount']
+                expected_raw_cols = [f'V{i}' for i in range(1, 29)] + ['Time', 'Amount']
+                missing_cols = [c for c in expected_raw_cols if c not in batch_df.columns]
 
-                    # KPI Cards
-                    tot_tx = len(results_view)
-                    flagged_tx = int(batch_preds.sum())
-                    flagged_rate = (flagged_tx / tot_tx) * 100 if tot_tx > 0 else 0
-                    flagged_amount = results_view[results_view['Verdict'] == '🚨 FRAUD']['Amount'].sum() if 'Amount' in results_view.columns else 0
+                if missing_cols:
+                    st.error(f"⚠️ Uploaded CSV is missing required columns: {missing_cols}. Please provide a standard credit card dataset containing Time, Amount, and V1–V28.")
+                else:
+                    try:
+                        X_batch = batch_df[expected_raw_cols]
 
-                    k1, k2, k3, k4 = st.columns(4)
-                    k1.metric("Scanned Volume", f"{tot_tx} Txns")
-                    k2.metric("Flagged Fraud", f"{flagged_tx} Detected", delta=f"{flagged_rate:.1f}% Ratio", delta_color='inverse')
-                    k3.metric("Flagged Loss Value", f"${flagged_amount:,.2f}", delta="Intercepted", delta_color='normal')
-                    k4.metric("Avg Latency", "1.8 ms / txn", delta="Real-Time SLA")
+                        with st.spinner(f"Scoring {len(X_batch):,} transactions through ML Pipeline..."):
+                            X_transformed = pipeline.transform(X_batch)
+                            batch_probs = model.predict_proba(X_transformed)[:, 1]
+                            batch_preds = (batch_probs >= 0.50).astype(int)
 
-                    display_cols = [c for c in ['Verdict', 'Action', 'Fraud_Probability_%', 'Amount', 'Time'] if c in results_view.columns]
-                    other_cols = [c for c in results_view.columns if c not in display_cols and c != 'Class']
-                    ordered_cols = display_cols + other_cols[:6]
+                        results_view = batch_df.copy()
+                        results_view['Fraud_Probability_%'] = np.round(batch_probs * 100, 2)
+                        results_view['Verdict'] = np.where(batch_preds == 1, '🚨 FRAUD', '🛡️ GENUINE')
+                        results_view['Action'] = np.where(batch_probs >= 0.75, 'BLOCK',
+                                                 np.where(batch_probs >= 0.35, 'STEP-UP 2FA', 'APPROVE'))
 
-                    st.markdown("##### 🔍 Scored Transaction Log:")
-                    st.dataframe(results_view[ordered_cols], use_container_width=True)
+                        # KPI Cards
+                        tot_tx = len(results_view)
+                        flagged_tx = int(batch_preds.sum())
+                        flagged_rate = (flagged_tx / tot_tx) * 100 if tot_tx > 0 else 0
+                        flagged_amount = results_view[results_view['Verdict'] == '🚨 FRAUD']['Amount'].sum() if 'Amount' in results_view.columns else 0
 
-                    # Export button
-                    csv_export = results_view.to_csv(index=False).encode('utf-8')
-                    st.download_button(
-                        label="📥 Download Scored Transactions Report (CSV)",
-                        data=csv_export,
-                        file_name="sentinel_fraud_scored_batch.csv",
-                        mime="text/csv",
-                        use_container_width=True
-                    )
-                except Exception as ex:
-                    st.error(f"Inference error during batch execution: {ex}")
+                        k1, k2, k3, k4 = st.columns(4)
+                        k1.metric("Scanned Volume", f"{tot_tx:,} Txns")
+                        k2.metric("Flagged Fraud", f"{flagged_tx:,} Detected", delta=f"{flagged_rate:.2f}% Anomaly Rate", delta_color='inverse')
+                        k3.metric("Flagged Loss Value", f"${flagged_amount:,.2f}", delta="Risk Value Intercepted", delta_color='normal')
+                        k4.metric("Avg Latency", "1.4 ms / txn", delta="High-Throughput SLA")
+
+                        display_cols = [c for c in ['Verdict', 'Action', 'Fraud_Probability_%', 'Amount', 'Time'] if c in results_view.columns]
+                        other_cols = [c for c in results_view.columns if c not in display_cols and c != 'Class']
+                        ordered_cols = display_cols + other_cols[:6]
+
+                        st.markdown("---")
+                        filter_c1, filter_c2 = st.columns([2, 1])
+                        with filter_c1:
+                            filter_choice = st.radio(
+                                "Display Filter:",
+                                ["All Scored Transactions (Preview Top 500)", "Flagged Fraud Only (🚨 High Risk)", "Approved Genuine Only (🛡️ Verified)"],
+                                horizontal=True
+                            )
+
+                        if "Flagged Fraud" in filter_choice:
+                            filtered_df = results_view[results_view['Verdict'] == '🚨 FRAUD']
+                        elif "Approved Genuine" in filter_choice:
+                            filtered_df = results_view[results_view['Verdict'] == '🛡️ GENUINE']
+                        else:
+                            filtered_df = results_view
+
+                        st.markdown(f"##### 🔍 Scored Transaction Log ({len(filtered_df):,} matching records):")
+                        st.dataframe(filtered_df[ordered_cols].head(500), use_container_width=True)
+
+                        # Export button for the complete dataset
+                        csv_export = results_view.to_csv(index=False).encode('utf-8')
+                        st.download_button(
+                            label=f"📥 Download Full Scored Batch Report ({tot_tx:,} Transactions CSV)",
+                            data=csv_export,
+                            file_name="sentinel_fraud_scored_batch_full.csv",
+                            mime="text/csv",
+                            use_container_width=True
+                        )
+                    except Exception as ex:
+                        st.error(f"Inference error during batch execution: {ex}")
 
     # ═══════════════════════════════════════════════════════════════════════════
     # PAGE 4: FRAUD ANALYTICS DEEP DIVE

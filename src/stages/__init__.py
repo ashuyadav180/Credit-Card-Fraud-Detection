@@ -1,7 +1,7 @@
 """
 Eight-Stage Machine Learning Pipeline Package
 =============================================
-Strictly implements the student evaluation guide and IEEE paper specification:
+Strictly implements the IEEE paper specification and enterprise production standards:
   Stage 1: Data and EDA (EDA plots, summary table, missing values, class balance, correlations)
   Stage 2: Split (Stratified train/test split, fixed split with random seed, untouched test set)
   Stage 3: Preprocess (Imputation, scaling, encoding inside reusable Pipeline, zero leakage)

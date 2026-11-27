@@ -48,7 +48,7 @@
 
 ---
 
-## Eight-Stage ML Project Implementation Pipeline (Evaluation Standard: 20 Marks)
+## Eight-Stage ML Project Implementation Pipeline (Production Architecture)
 
 This project strictly adheres to the standard academic and IEEE eight-stage pipeline.
 **Integrity Rule**: Stages 1 through 6 use **only the training data** (or create/download data accordingly). The test set is strictly quarantined and used **once**, at Stage 7.

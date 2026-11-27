@@ -142,9 +142,9 @@ The dataset contains transactions made by European cardholders in September 2013
 
 ---
 
-## Eight-Stage ML Project Implementation Pipeline (Evaluation Standard: 20 Marks)
+## Eight-Stage ML Project Implementation Pipeline (Production Standard)
 
-This project strictly implements and follows the standard **Eight-Stage Machine Learning Pipeline Handout & Evaluation Guide**. Stages 1 to 6 use only the training data or create/download data accordingly. The test set is held out in quarantine and used exactly **once**, at Stage 7.
+This project strictly implements and follows the standard **Eight-Stage Machine Learning Pipeline Architecture**. Stages 1 to 6 use only the training data or create/download data accordingly. The test set is held out in quarantine and used exactly **once**, at Stage 7.
 
 ### Pipeline at a Glance
 
@@ -465,7 +465,7 @@ python -m streamlit run app/streamlit_app.py
 ```text
 ********************************************************************************
   EIGHT-STAGE MACHINE LEARNING PROJECT PIPELINE
-  Evaluation Standard: 20 Marks Student Implementation Handout
+  IEEE Conference & Enterprise Production Architecture
 ********************************************************************************
 
 ================================================================================

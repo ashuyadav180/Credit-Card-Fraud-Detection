@@ -94,7 +94,7 @@ def run_stage1_data_eda(data_path: str = None) -> tuple[pd.DataFrame, dict]:
         logger.info(f"Loading raw transaction dataset from {target_path}...")
         df = pd.read_csv(target_path)
     else:
-        logger.warning(f"Raw dataset '{target_path}' not found on local disk. Creating benchmark dataset as per handout instructions...")
+        logger.warning(f"Raw dataset '{target_path}' not found on local disk. Creating benchmark dataset as per pipeline specifications...")
         df = generate_benchmark_dataset(n_samples=25000, fraud_ratio=0.0017, random_state=RANDOM_STATE)
         # Save so subsequent runs find it
         try:

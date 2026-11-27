@@ -1,12 +1,12 @@
 Metric,Value
-Total Transactions,"25,000"
+Total Transactions,600
 Duplicate Records Removed,0
 Missing Values,0
-Genuine Transactions (Class 0),"24,958 (99.832%)"
-Fraudulent Transactions (Class 1),42 (0.168%)
-Fraud Percentage (%),0.1680%
-Imbalance Ratio (Genuine : Fraud),594.2 : 1
-Top Positively Correlated Feature,V4 (r = 0.1024)
-Top Negatively Correlated Feature,V14 (r = -0.1333)
-Amount Median (Genuine),$20.09
-Amount Median (Fraud),$13.47
+Genuine Transactions (Class 0),570 (95.000%)
+Fraudulent Transactions (Class 1),30 (5.000%)
+Fraud Percentage (%),5.0000%
+Imbalance Ratio (Genuine : Fraud),19.0 : 1
+Top Positively Correlated Feature,V11 (r = 0.4936)
+Top Negatively Correlated Feature,V14 (r = -0.5686)
+Amount Median (Genuine),$20.76
+Amount Median (Fraud),$14.84

@@ -420,21 +420,21 @@ def main():
             <b style="color: #cbd5e1;">Project Authors</b><br>
             • <b>Varsha Gupta</b> (Project Lead)<br>
             • <b>Sanman Kadam</b> (Data Analyst)<br><br>
-            <b style="color: #cbd5e1;">Evaluation Standard</b><br>
-            • 8-Stage IEEE Pipeline Standard<br>
-            • 20 Marks Student Implementation Handout<br>
-            • 10 Marks IEEE Publication Rubric
+            <b style="color: #cbd5e1;">System Architecture</b><br>
+            • 8-Stage End-to-End Pipeline<br>
+            • IEEE Conference Specification<br>
+            • Enterprise Production Standard
         </div>
         """, unsafe_allow_html=True)
 
     # ═══════════════════════════════════════════════════════════════════════════
-    # PAGE 1: 8-STAGE ML PIPELINE (EVALUATION HANDOUT)
+    # PAGE 1: 8-STAGE ML PIPELINE
     # ═══════════════════════════════════════════════════════════════════════════
     if "8-Stage ML Pipeline" in nav_selection:
         st.markdown("""
         <div class="hero-container">
             <div class="hero-title">Eight-Stage Machine Learning Implementation Pipeline</div>
-            <div class="hero-subtitle">Student Handout and Academic Evaluation Standard — Implementation (20 Marks)</div>
+            <div class="hero-subtitle">End-to-End Rigorous Machine Learning Architecture & Production Workflow</div>
             <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">
                 <b style="color: #60a5fa;">The Cardinal Rule:</b> Stages 1 to 6 execute strictly on the training partition. 
                 The held-out test partition is quarantined at Stage 2 and evaluated strictly <b>ONCE</b> at Stage 7 to guarantee zero data leakage.

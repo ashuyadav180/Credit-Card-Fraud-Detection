@@ -1,7 +1,7 @@
 """
 Unit Tests for Eight-Stage Machine Learning Pipeline
 ===================================================
-Tests each stage of the 8-stage pipeline against the evaluation handout requirements:
+Tests each stage of the 8-stage pipeline against IEEE and production requirements:
   Stage 1: Data and EDA (EDA plots and summary table)
   Stage 2: Split (Stratified split, fixed random seed, test set quarantine)
   Stage 3: Preprocess (Reusable pipeline object, zero data leakage)

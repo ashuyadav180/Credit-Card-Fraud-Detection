@@ -50,7 +50,7 @@ def main():
         print("  STEP 3/3: Launching Interactive Streamlit Web Application")
         print("=" * 70)
         print("App is opening at: http://localhost:8501 (Press Ctrl+C to stop)")
-        cmd = f'"{sys.executable}" -m streamlit run app/streamlit_app.py --server.port=8501'
+        cmd = f'"{sys.executable}" -m streamlit run app/streamlit_app.py --server.port=8501 --server.address=0.0.0.0'
         subprocess.run(cmd, shell=True)
 
 
